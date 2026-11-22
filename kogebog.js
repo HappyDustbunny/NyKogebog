@@ -9,8 +9,8 @@ let whichTabButtonIsClicked = 'categoryButton';
 // Eventlisteners
 document.getElementById('button').addEventListener('click', buttonClicked);
 document.getElementById('sorting').addEventListener('click', sortCategories);
-document.getElementById('tabButtons').addEventListener('click', function(event) { tabButtonsClicked(event); })
-
+document.getElementById('tabButtons').addEventListener('click', function(event) { tabButtonsClicked(event); });
+document.getElementById('catogoryTab').addEventListener('click', function(event) {fillClickedCategory(event)});
 
 // Classes
 class Recipe {
@@ -19,7 +19,7 @@ class Recipe {
         this.sizeNtime = sizeNtime;
         this.ingredients = ingredients;
         this.procedure = procedure;
-        // Ther will be more variables to keep track of tips and recommendations of side dishes
+        // There will be more variables to keep track of tips and recommendations of side dishes
     }
 }
 
@@ -111,6 +111,16 @@ function sortCategories() {
 
 function whichSorting() {  // Return status of radio buttons 
     return document.getElementById('sorting').elements['sort'].value;
+}
+
+
+function fillClickedCategory(event) {  // TODO: First draft. Need a check so first click add content and next click collapse and remove content
+    let id = event.target.id;
+    let clickedCategory = document.getElementById(id);
+    let catergoryDiv = document.createElement('div');
+    catergoryDiv.setAttribute('id', id + 'innerDiv');
+    clickedCategory.parentNode.appendChild(catergoryDiv);
+    document.getElementById(id + 'innerDiv').innerHTML = '<details>\n<summary>' + recipes[0].title + '</summary> <p> Blah blah </p> </details>' + '<details>\n<summary>' + recipes[1].title + '</summary> <p> Blah blah </p> </details>';
 }
 
 
